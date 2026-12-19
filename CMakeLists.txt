@@ -1,5 +1,15 @@
 cmake_minimum_required(VERSION 3.25)
 
+include(FetchContent)
+
+FetchContent_Declare(
+  thorvg-cmake
+  GIT_REPOSITORY https://framagit.org/acidsoft/thorvg-cmake
+  GIT_TAG main
+  GIT_SHALLOW 1
+)
+FetchContent_MakeAvailable(thorvg-cmake)
+
 project(dgl-application
     LANGUAGES CXX)
 
@@ -19,4 +29,6 @@ dpf__add_dgl_opengl3(FALSE, FALSE, FALSE)
 add_executable(dgl-application
     main.cpp)
 
-target_link_libraries(dgl-application PRIVATE dgl-opengl3)
+target_compile_definitions(dgl-application PUBLIC DGL_OPENGL)
+
+target_link_libraries(dgl-application PRIVATE dgl-opengl3 thorvg-cmake)
